@@ -1,0 +1,22 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title th:text="${appName}">Unique Blogs App</title>
+  <link rel="stylesheet" href="/css/main.css"/>
+</head>
+<body>
+  <header><h1 th:text="${appName}">Unique Blogs App</h1></header>
+  <nav>
+    <a href="/blogs">View List of Blogs</a> |
+    <a href="/users">View List Of Users</a>
+  </nav>
+  <main>
+    <section>
+      <h2>Welcome to the Blogs Application</h2>
+      <p>This sample demonstrates fetching lists, details, search and sort.</p>
+      <p>Assignment: explore the code, build and extend.</p>
+    </section>
+  </main>
+</body>
+</html>

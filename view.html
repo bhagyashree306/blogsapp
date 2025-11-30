@@ -1,0 +1,23 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"/><title th:text="${user.name}">User</title><link rel="stylesheet" href="/css/main.css"/></head>
+<body>
+  <header><a href="/">Home</a> | <a href="/users">Users</a></header>
+  <div th:if="${error}" th:text="${error}">Error</div>
+  <section>
+    <h2 th:text="${user.name}">Name</h2>
+    <p>Username: <span th:text="${user.username}">username</span></p>
+    <p>Email: <span th:text="${user.email}">email</span></p>
+    <p>Phone: <span th:text="${user.phone}">phone</span></p>
+    <p>Website: <span th:text="${user.website}">website</span></p>
+  </section>
+  <section>
+    <h3>Posts by user</h3>
+    <ul>
+      <li th:each="p : ${posts}">
+        <a th:href="'/blogs/' + ${p.id}" th:text="${p.title}">post</a>
+      </li>
+    </ul>
+  </section>
+</body>
+</html>

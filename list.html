@@ -1,0 +1,22 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"/><title>Users</title><link rel="stylesheet" href="/css/main.css"/></head>
+<body>
+  <header><a href="/">Home</a> | <a href="/blogs">Blogs</a></header>
+  <h2>Users</h2>
+  <form method="get" action="/users">
+    <input name="q" placeholder="search name, username or email" th:value="${q}"/>
+    <select name="sort">
+      <option th:selected="${sort=='id'}" value="id">Sort by id</option>
+      <option th:selected="${sort=='name'}" value="name">Sort by name</option>
+    </select>
+    <button>Search/Sort</button>
+  </form>
+  <ul>
+    <li th:each="u : ${users}">
+      <a th:href="'/users/' + ${u.id}" th:text="${u.name}">User name</a>
+      <div th:text="${u.email}">email</div>
+    </li>
+  </ul>
+</body>
+</html>
